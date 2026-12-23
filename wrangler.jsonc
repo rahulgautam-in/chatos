@@ -1,0 +1,41 @@
+{
+  // ChatOS on Cloudflare Workers. Nothing here is personal or secret, and nothing needs editing:
+  // `npm run deploy` (or the Deploy to Cloudflare button) creates the database and the queue for you.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "chatos",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  // Own domain (must be on Cloudflare): uncomment, change it, and set ORIGIN below to match.
+  // "routes": [{ "pattern": "chat.example.com", "custom_domain": true }],
+
+  // The React dashboard. Only the paths listed here run the Worker first.
+  // /oauth/authorize is not listed because it is the consent screen inside the dashboard.
+  "assets": {
+    "directory": "dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/assets/*", "/webhook/*", "/auth/*", "/meta/*", "/l/*", "/privacy", "/terms", "/data-deletion", "/robots.txt", "/healthz", "/mcp", "/oauth/token", "/oauth/register", "/.well-known/*"]
+  },
+  // No database_id on purpose: it is created on the first deploy.
+  "d1_databases": [{ "binding": "DB", "database_name": "chatos", "migrations_dir": "migrations" }],
+  // Webhook events and broadcasts go through this queue, so Instagram gets its answer in milliseconds.
+  "queues": {
+    "producers": [{ "binding": "EVENTS", "queue": "chatos-events" }],
+    "consumers": [{ "queue": "chatos-events", "max_batch_size": 10, "max_batch_timeout": 1, "max_retries": 5, "max_concurrency": 2 }]
+  },
+  // Workers AI answers when no Anthropic key is saved.
+  "ai": { "binding": "AI" },
+  // Every minute: delayed steps, scheduled broadcasts, token refresh, cleanup.
+  "triggers": { "crons": ["* * * * *"] },
+  "observability": { "enabled": true },
+  "vars": {
+    "APP_NAME": "ChatOS",
+    "GRAPH_VERSION": "v27.0"
+    // "ORIGIN": "https://chat.example.com"   // only with your own domain; locks ChatOS to that address
+  }
+  // Secrets are never written here: SETUP_TOKEN, ENCRYPTION_KEY (created by the deploy script).
+  // Optional: META_APP_SECRET, ANTHROPIC_API_KEY (both can be saved in the dashboard instead).
+}

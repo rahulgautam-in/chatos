@@ -1,0 +1,13 @@
+node_modules/
+dist/
+build/
+data/
+.wrangler/
+.dev.vars
+.env
+SETUP-NOTES.md
+*.log
+*.db
+*.db-wal
+*.db-shm
+.DS_Store

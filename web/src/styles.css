@@ -1,0 +1,204 @@
+@import "tailwindcss";
+@import "@xyflow/react/dist/style.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* ChatOS palette (brand kit): zinc neutrals. */
+  --color-bg: #09090b;
+  --color-panel: #0e0e10;
+  --color-panel-2: #18181b;
+  --color-panel-3: #212125;
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-line-2: rgb(255 255 255 / 0.14);
+  --color-fg: #fafafa;
+  --color-muted: #a1a1aa;
+  --color-faint: #71717a;
+  --color-brand: #fafafa;
+  --color-brand-2: #a1a1aa;
+  --color-brand-3: #52525b;
+  --color-ok: #d4d4d8;
+  --color-warn: #f59e0b;
+  --color-bad: #ef4444;
+}
+
+:root {
+  color-scheme: dark;
+  --logo-tile: #09090b;
+  --logo-ink: #ffffff;
+  --logo-edge: rgb(255 255 255 / 0.16);
+  --logo-os: #a1a1aa;
+  --minimap-mask: rgb(0 0 0 / 0.55);
+  --chart-1: #fafafa;
+  --chart-2: #a1a1aa;
+  --chart-3: #5b5b64;
+  --chart-4: #d4d4d8;
+  --chart-5: #7c7c86;
+  --chart-6: #3f3f46;
+}
+html.light {
+  color-scheme: light;
+  --logo-tile: #09090b;
+  --logo-ink: #ffffff;
+  --logo-edge: transparent;
+  --logo-os: #71717a;
+  --color-bg: #f4f4f5;
+  --color-panel: #ffffff;
+  --color-panel-2: #f4f4f5;
+  --color-panel-3: #e4e4e7;
+  --color-line: rgb(0 0 0 / 0.08);
+  --color-line-2: rgb(0 0 0 / 0.14);
+  --color-fg: #0a0a0a;
+  --color-muted: #52525b;
+  --color-faint: #71717a;
+  --color-brand: #0a0a0a;
+  --color-brand-2: #52525b;
+  --color-brand-3: #a1a1aa;
+  --color-ok: #3f3f46;
+  --color-warn: #b45309;
+  --color-bad: #dc2626;
+  /* Tints written for dark surfaces, re-pointed so the same classes stay readable on white. */
+  --color-red-100: #7f1d1d;
+  --color-red-200: #991b1b;
+  --color-red-300: #b91c1c;
+  --color-red-400: #dc2626;
+  --color-red-950: #fef2f2;
+  --color-emerald-300: #047857;
+  --color-emerald-400: #059669;
+  --color-amber-300: #b45309;
+  --color-amber-400: #d97706;
+  --color-sky-300: #0369a1;
+  --minimap-mask: rgb(0 0 0 / 0.08);
+  --chart-1: #0a0a0a;
+  --chart-2: #71717a;
+  --chart-3: #b4b4bb;
+  --chart-4: #3f3f46;
+  --chart-5: #8f8f98;
+  --chart-6: #d4d4d8;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "cv11", "ss01";
+}
+
+/* Monochrome accent: solid white with black content (inverted in light mode). */
+.brand-gradient {
+  background: #fafafa;
+}
+.brand-gradient,
+.brand-gradient * {
+  color: #0a0a0a !important;
+}
+html.light .brand-gradient {
+  background: #0a0a0a;
+}
+html.light .brand-gradient,
+html.light .brand-gradient * {
+  color: #fafafa !important;
+}
+.brand-text {
+  background-image: linear-gradient(135deg, var(--color-fg) 0%, var(--color-muted) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+/* Instagram story ring around a brand's profile picture. */
+.ig-ring {
+  background: conic-gradient(from 210deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5, #feda75);
+}
+.glow {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-fg) 22%, transparent), 0 8px 30px -10px color-mix(in srgb, var(--color-fg) 14%, transparent);
+}
+
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-2) transparent;
+}
+.scroll-thin::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: var(--color-line-2);
+  border-radius: 8px;
+}
+
+/* React Flow, dark */
+.react-flow {
+  --xy-background-color: transparent;
+  --xy-edge-stroke: #525252;
+  --edge-color: #6b6b6b;
+  --xy-edge-stroke-selected: #fafafa;
+  --xy-connectionline-stroke: #fafafa;
+  --xy-handle-background-color: #fafafa;
+  --xy-handle-border-color: #0a0a0a;
+  --xy-controls-button-background-color: #121212;
+  --xy-controls-button-background-color-hover: #1a1a1a;
+  --xy-controls-button-color: #ededf2;
+  --xy-controls-button-border-color: var(--color-line);
+  --xy-minimap-background-color: #0a0a0a;
+  --xy-attribution-background-color: transparent;
+}
+.react-flow__handle {
+  width: 12px;
+  height: 12px;
+  border-width: 2px;
+}
+.react-flow__edge-path {
+  stroke-width: 2;
+  transition: stroke 0.15s;
+}
+.react-flow__edge:hover .react-flow__edge-path {
+  stroke: var(--color-fg) !important;
+}
+html.light .react-flow {
+  --edge-color: #a3a3a3;
+  --xy-controls-button-background-color: #ffffff;
+  --xy-controls-button-background-color-hover: #f0f0f0;
+  --xy-controls-button-color: #0a0a0a;
+  --xy-minimap-background-color: #ffffff;
+  --xy-handle-background-color: #0a0a0a;
+  --xy-handle-border-color: #ffffff;
+  --xy-edge-stroke-selected: #0a0a0a;
+  --xy-connectionline-stroke: #0a0a0a;
+}
+.react-flow__handle:hover {
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-fg) 18%, transparent);
+}
+.react-flow__node.dragging > div {
+  box-shadow: 0 20px 50px -12px rgb(0 0 0 / 0.6);
+  transform: rotate(-0.6deg) scale(1.01);
+}
+.react-flow__controls {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: none;
+  border: 1px solid var(--color-line);
+}
+.react-flow__attribution {
+  display: none;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-in {
+  animation: fade-in 0.18s ease-out;
+}

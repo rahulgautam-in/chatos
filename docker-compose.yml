@@ -1,0 +1,22 @@
+# ChatOS + Caddy (automatic HTTPS). Copy .env.example to .env, fill it in, then: docker compose up -d --build
+services:
+  chatos:
+    build: .
+    restart: unless-stopped
+    environment:
+      ORIGIN: https://${DOMAIN:?Set DOMAIN in .env}
+      SETUP_TOKEN: ${SETUP_TOKEN:?Set SETUP_TOKEN in .env}
+      TRUST_PROXY: "1"
+    volumes:
+      - chatos_data:/data
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    command: caddy reverse-proxy --from ${DOMAIN} --to chatos:8787
+    ports: ["80:80", "443:443", "443:443/udp"]
+    volumes:
+      - caddy_data:/data
+    depends_on: [chatos]
+volumes:
+  chatos_data:
+  caddy_data:

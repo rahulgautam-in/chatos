@@ -1,0 +1,86 @@
+{
+  "name": "chatos",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Open-source Instagram DM automation you host yourself. Built by Rahul Gautam.",
+  "author": "Rahul Gautam (https://github.com/rahulgautam-in)",
+  "license": "MIT",
+  "homepage": "https://github.com/rahulgautam-in/chatos#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rahulgautam-in/chatos.git"
+  },
+  "bugs": "https://github.com/rahulgautam-in/chatos/issues",
+  "keywords": [
+    "instagram",
+    "dm-automation",
+    "self-hosted",
+    "cloudflare-workers",
+    "chatbot",
+    "mcp",
+    "manychat-alternative"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "vite build",
+    "build:server": "vite build && esbuild server/index.ts --bundle --platform=node --format=esm --target=node22 --loader:.sql=text --outfile=build/server.mjs --banner:js=\"import{createRequire}from'node:module';const require=createRequire(import.meta.url);\"",
+    "start": "node build/server.mjs",
+    "deploy": "node scripts/deploy.mjs",
+    "secrets": "node scripts/deploy.mjs --secrets-only",
+    "dev": "node scripts/dev.mjs",
+    "dev:web": "vite",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p server/tsconfig.json --noEmit && tsc -p tsconfig.app.json --noEmit",
+    "test": "node --test test/*.test.mjs",
+    "check:secrets": "node scripts/check-secrets.mjs",
+    "tail": "wrangler tail"
+  },
+  "cloudflare": {
+    "bindings": {
+      "SETUP_TOKEN": {
+        "description": "Your setup code. Make one up (at least 10 characters) and remember it: you type it once, on the first screen, to create your owner account."
+      },
+      "DB": {
+        "description": "Database for contacts, messages and automations."
+      },
+      "EVENTS": {
+        "description": "Queue that processes Instagram events in the background."
+      }
+    }
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
+    "@hono/node-server": "^2.1.13",
+    "hono": "^4.13.22",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261125.1",
+    "@fontsource-variable/inter": "^5.3.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^24.0.0",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "@xyflow/react": "^13.0.3",
+    "clsx": "^2.1.1",
+    "esbuild": "^0.28.2",
+    "lucide-react": "^1.80.0",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7",
+    "recharts": "^3.11.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8",
+    "wrangler": "^4.168.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "workerd@1.20261217.1": true
+  }
+}
