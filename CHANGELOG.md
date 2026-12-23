@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1
+
+- A short demo in the README, and clearer wording about what ChatOS is.
+- No changes to how ChatOS works.
+
 ## 1.0.0
 
 The first open-source release, built by Rahul Gautam.

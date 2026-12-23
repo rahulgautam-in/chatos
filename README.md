@@ -2,11 +2,13 @@
 
 # ChatOS
 
-Instagram DM automation that you own. Someone comments a keyword on your Reel, and ChatOS sends them your link in a DM. It runs on your own Cloudflare account or server, with no per-contact pricing.
+An open-source ManyChat alternative: Instagram DM automation that you own. Someone comments a keyword on your Reel, and ChatOS sends them your link in a DM. It runs on your own Cloudflare account or server, with no per-contact pricing.
 
-**Built by [Rahul Gautam](https://github.com/rahulgautam-in)** · v1.0.0 · [MIT license](LICENSE)
+**Built by [Rahul Gautam](https://github.com/rahulgautam-in)** · v1.0.1 · [MIT license](LICENSE)
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/rahulgautam-in/chatos)
+
+![ChatOS demo: a comment keyword automation, the DM it sends, and the results](docs/images/demo.gif)
 
 ## Install
 
@@ -42,7 +44,7 @@ Meta requires every install to have its own Meta app, so step 2 can't be skipped
 | --- | --- |
 | ![Live Chat](docs/images/inbox.png) | ![Home](docs/images/home.png) |
 
-The screenshots show made-up demo data.
+The demo and screenshots show made-up data.
 
 ## Try it on your computer
 
@@ -76,4 +78,4 @@ Found a problem? See [SECURITY.md](SECURITY.md).
 
 [Troubleshooting](docs/TROUBLESHOOTING.md) · [Updating and backups](docs/UPDATING.md) · [How it works](docs/ARCHITECTURE.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [Images to share](docs/SHARE.md)
 
-Inspired by [fewchat](https://github.com/jasonc00person/fewchat) (MIT). If you fork ChatOS, please keep the "Built by Rahul Gautam" credit.
+Inspired by ManyChat. If you fork ChatOS, please keep the "Built by Rahul Gautam" credit.
