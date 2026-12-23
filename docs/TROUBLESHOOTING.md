@@ -4,6 +4,7 @@
 
 | Problem | Fix |
 | --- | --- |
+| Deploy button: "There was a problem parsing the Wrangler configuration file" | Your network is probably blocking `raw.githubusercontent.com`, which Cloudflare's page needs. Check whether [this file](https://raw.githubusercontent.com/rahulgautam-in/chatos/main/wrangler.jsonc) opens. If not, switch to another network such as a phone hotspot, or [install from a terminal](INSTALL-CLOUDFLARE.md#from-a-terminal) |
 | "SETUP_TOKEN is missing" on the first screen | Cloudflare: your Worker → **Settings → Variables and Secrets** → add a secret named `SETUP_TOKEN`, at least 10 characters. Or run `npm run secrets` |
 | "ENCRYPTION_KEY is missing" | Run `npm run secrets`. Or create one with `openssl rand -base64 32` and add it as a secret in the same place. Don't change it later |
 | I lost my setup code | Before the owner account exists, set a new `SETUP_TOKEN`. Afterwards you don't need it |

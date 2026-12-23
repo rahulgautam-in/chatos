@@ -9,11 +9,11 @@ For any Linux server: Hetzner, DigitalOcean, AWS, Hostinger VPS or a home server
 ## With the script
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/rahulgautam-in/chatos/main/install.sh -o install.sh
-bash install.sh chat.yourdomain.com
+git clone https://github.com/rahulgautam-in/chatos.git ~/chatos
+bash ~/chatos/install.sh chat.yourdomain.com
 ```
 
-It downloads ChatOS to `~/chatos`, starts it with automatic HTTPS, and prints your setup code. Open your domain, enter the code, create your owner account and [connect Instagram](CONNECT-INSTAGRAM.md).
+It starts ChatOS with automatic HTTPS, and prints your setup code. Open your domain, enter the code, create your owner account and [connect Instagram](CONNECT-INSTAGRAM.md).
 
 ## With Docker Compose, by hand
 

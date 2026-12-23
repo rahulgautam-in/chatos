@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ChatOS installer for a Linux server. Needs git and Docker with the compose plugin.
-#   curl -fsSL https://raw.githubusercontent.com/rahulgautam-in/chatos/main/install.sh -o install.sh
-#   bash install.sh chat.example.com
+#   git clone https://github.com/rahulgautam-in/chatos.git ~/chatos
+#   bash ~/chatos/install.sh chat.example.com
 set -euo pipefail
 domain="${1:-}"
 if [ -z "$domain" ]; then read -rp "Domain that points to this server (e.g. chat.example.com): " domain; fi

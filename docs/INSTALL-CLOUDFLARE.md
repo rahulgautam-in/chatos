@@ -10,6 +10,8 @@ You need a free [Cloudflare](https://dash.cloudflare.com/sign-up) account and a 
 4. Open the `https://chatos.….workers.dev` address it shows. Enter your setup code and create your owner account.
 5. [Connect Instagram](CONNECT-INSTAGRAM.md).
 
+If the button says there was a problem parsing the configuration file, your network is probably blocking a GitHub address. Try a phone hotspot, or install from a terminal.
+
 ## From a terminal
 
 ```bash
